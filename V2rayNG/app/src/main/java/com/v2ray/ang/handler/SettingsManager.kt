@@ -35,9 +35,6 @@ import kotlin.random.Random
 
 object SettingsManager {
 
-    @Volatile
-    private var runtimeSocksPort: Int? = null
-
     fun initApp(context: Context) {
         ensureDefaultSettings()
         //ensureDefaultSubscription()
@@ -45,6 +42,7 @@ object SettingsManager {
         migrateServerListToSubscriptions()
         migrateHysteria2PinSHA256()
         migrateProxyChainProfileList()
+        migrateGeoFilesSource()
     }
 
     /**
@@ -334,7 +332,8 @@ object SettingsManager {
     fun getSocksPort(): Int {
         val port =
             if (IsDynamicSocksPort()) {
-                runtimeSocksPort ?: refreshRuntimeSocksPort()
+                val savedPort = MmkvManager.decodeSettingsInt(AppConfig.PREF_RUNTIME_SOCKS_PORT, 0)
+                if (savedPort in 10000..65535) savedPort else refreshRuntimeSocksPort()
             } else {
                 Utils.parseInt(MmkvManager.decodeSettingsString(AppConfig.PREF_SOCKS_PORT), AppConfig.PORT_SOCKS.toInt())
             }
@@ -344,8 +343,9 @@ object SettingsManager {
     @Synchronized
     fun refreshRuntimeSocksPort(): Int? {
         if (IsDynamicSocksPort()) {
-            runtimeSocksPort = generateRandomSocksPort()
-            return runtimeSocksPort
+            val newPort = generateRandomSocksPort()
+            MmkvManager.encodeSettings(AppConfig.PREF_RUNTIME_SOCKS_PORT, newPort)
+            return newPort
         }
         return null
     }
@@ -438,7 +438,7 @@ object SettingsManager {
     fun getDomesticDnsServers(): List<String> {
         val domesticDns =
             MmkvManager.decodeSettingsString(AppConfig.PREF_DOMESTIC_DNS) ?: AppConfig.DNS_DIRECT
-        val ret = domesticDns.split(",").filter { Utils.isPureIpAddress(it) || Utils.isCoreDNSAddress(it) }
+        val ret = parseDnsServers(domesticDns) { Utils.isPureIpAddress(it) || Utils.isCoreDNSAddress(it) }
         if (ret.isEmpty()) {
             return listOf(AppConfig.DNS_DIRECT)
         }
@@ -452,7 +452,7 @@ object SettingsManager {
     fun getRemoteDnsServers(): List<String> {
         val remoteDns =
             MmkvManager.decodeSettingsString(AppConfig.PREF_REMOTE_DNS) ?: AppConfig.DNS_PROXY
-        val ret = remoteDns.split(",").filter { Utils.isPureIpAddress(it) || Utils.isCoreDNSAddress(it) }
+        val ret = parseDnsServers(remoteDns) { Utils.isPureIpAddress(it) || Utils.isCoreDNSAddress(it) }
         if (ret.isEmpty()) {
             return listOf(AppConfig.DNS_PROXY)
         }
@@ -465,7 +465,21 @@ object SettingsManager {
      */
     fun getVpnDnsServers(): List<String> {
         val vpnDns = MmkvManager.decodeSettingsString(AppConfig.PREF_VPN_DNS) ?: AppConfig.DNS_VPN
-        return vpnDns.split(",").filter { Utils.isPureIpAddress(it) }
+        return parseDnsServers(vpnDns) { Utils.isPureIpAddress(it) }
+    }
+
+    /**
+     * Splits a comma-separated DNS preference into trimmed, valid entries.
+     *
+     * Users commonly type "1.1.1.1, 8.8.8.8"; without trimming, every entry after the first
+     * keeps its leading space and is silently rejected by the address validators.
+     *
+     * @param raw The raw preference value.
+     * @param isValid Predicate applied to each trimmed, non-empty entry.
+     * @return The valid entries in their original order.
+     */
+    internal fun parseDnsServers(raw: String, isValid: (String) -> Boolean): List<String> {
+        return raw.split(",").map { it.trim() }.filter { it.isNotEmpty() && isValid(it) }
     }
 
     /**
@@ -625,6 +639,7 @@ object SettingsManager {
         ensureDefaultValue(AppConfig.PREF_HEV_TUNNEL_RW_TIMEOUT, AppConfig.HEVTUN_RW_TIMEOUT)
         ensureDefaultValue(AppConfig.PREF_MUX_CONCURRENCY, "8")
         ensureDefaultValue(AppConfig.PREF_MUX_XUDP_CONCURRENCY, AppConfig.DEFAULT_MUX_XUDP_CONCURRENCY)
+        ensureDefaultValue(AppConfig.PREF_HYSTERIA_PORT_HOPPING_INTERVAL, "30")
         ensureDefaultValue(AppConfig.PREF_OBSERVATORY_LEAST_PING_INTERVAL, AppConfig.OBSERVATORY_LEAST_PING_INTERVAL)
         ensureDefaultValue(AppConfig.PREF_OBSERVATORY_LEAST_LOAD_INTERVAL, AppConfig.OBSERVATORY_LEAST_LOAD_INTERVAL)
         ensureDefaultValue(AppConfig.PREF_OBSERVATORY_LEAST_LOAD_METHOD, AppConfig.OBSERVATORY_LEAST_LOAD_METHOD)
@@ -682,6 +697,21 @@ object SettingsManager {
 
         MmkvManager.encodeSettings(migrationKey, true)
     }
+
+    /**
+     * PattNG: moves the geo files source of Chocolate4U/Iran-v2ray-rules, which the Asset files screen saves once it
+     * is picked there, to FDeghy's fork of it, which took its place in AppConfig.GEO_FILES_SOURCES. Left as it was,
+     * the screen would show the first source of the list as picked while the geo files still came from Chocolate4U's.
+     * Any other source stays. Without a flag, so that a backup restored later moves as well.
+     */
+    private fun migrateGeoFilesSource() {
+        val moved = movedGeoFilesSource(MmkvManager.decodeSettingsString(AppConfig.PREF_GEO_FILES_SOURCES)) ?: return
+        MmkvManager.encodeSettings(AppConfig.PREF_GEO_FILES_SOURCES, moved)
+    }
+
+    /** PattNG: the source a saved geo files source [stored] moves to, see [migrateGeoFilesSource]; null if it stays. */
+    internal fun movedGeoFilesSource(stored: String?): String? =
+        if (stored == "Chocolate4U/Iran-v2ray-rules") "FDeghy/Iran-v2ray-rules" else null
 
     /**
      * Migrates server list from legacy KEY_ANG_CONFIGS to subscription-based storage.
@@ -747,5 +777,4 @@ object SettingsManager {
             MmkvManager.tryEncodeSubscription(DEFAULT_SUBSCRIPTION_ID, defaultSub, listFirst = true)
         }
     }
-
 }

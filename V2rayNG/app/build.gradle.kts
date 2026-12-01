@@ -25,8 +25,9 @@ android {
         applicationId = "com.Mah2ray.app"
         minSdk = 29
         targetSdk = 37
-        versionCode = 763
-        versionName = (project.findProperty("pattngVersion") as? String)?.takeIf { it.isNotBlank() } ?: "2.4.1"
+        versionCode = 764
+        versionName = (project.findProperty("pattngVersion") as? String)?.takeIf { it.isNotBlank() } ?: "2.4.3"
+        versionName = (project.findProperty("pattngVersion") as? String)?.takeIf { it.isNotBlank() } ?: "2.4.3"
 
         val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
         splits {
@@ -153,7 +154,8 @@ android {
             "ar",
             "az",
             "bn",
-            "bqi-rIR"
+            "bqi-rIR",
+            "pt-rBR"
         )
     }
 
@@ -218,6 +220,7 @@ dependencies {
     // AndroidX Lifecycle and Architecture Components
     implementation(libs.lifecycle.viewmodel.ktx)
     implementation(libs.lifecycle.runtime.ktx)
+    implementation(libs.lifecycle.viewmodel.compose)
 
     // Background Task Libraries
     implementation(libs.work.runtime.ktx)
