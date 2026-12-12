@@ -1,6 +1,8 @@
+import com.android.build.api.variant.BuildConfigField
+import com.android.build.api.variant.FilterConfiguration
+
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("com.jaredsburrows.license")
 }
@@ -21,14 +23,18 @@ android {
         }
     }
 
+    // Match CI by default: the NDK strips jniLibs, so its version affects APK bytes.
+    // Keep the override for builds that intentionally select a different NDK.
+    ndkVersion = providers.gradleProperty("NDK_VERSION").getOrElse("30.0.16248370")
+
     defaultConfig {
         applicationId = "com.Mah2ray.app"
         minSdk = 29
         targetSdk = 37
         versionCode = 765
-        versionName = (project.findProperty("pattngVersion") as? String)?.takeIf { it.isNotBlank() } ?: "2.4.5"
+        versionName = providers.gradleProperty("pattngVersion").orNull?.takeIf { it.isNotBlank() } ?: "2.4.5-M81"
 
-        val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
+        val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
         splits {
             abi {
                 isEnable = true
@@ -51,32 +57,30 @@ android {
     }
 
     buildTypes {
-    release {
-        signingConfig = signingConfigs.getByName("release")
-        isMinifyEnabled = false
-        proguardFiles(
-            getDefaultProguardFile("proguard-android-optimize.txt"),
-            "proguard-rules.pro"
-        )
+        release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
     }
-}
 
     flavorDimensions.add("distribution")
     productFlavors {
         create("fdroid") {
             dimension = "distribution"
             applicationIdSuffix = ".fdroid"
-            buildConfigField("String", "DISTRIBUTION", "\"F-Droid\"")
         }
         create("playstore") {
             dimension = "distribution"
-            buildConfigField("String", "DISTRIBUTION", "\"Play Store\"")
         }
     }
 
     sourceSets {
         getByName("main") {
-            jniLibs.srcDirs("libs")
+            jniLibs.directories.add("libs")
         }
     }
 
@@ -84,56 +88,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-        }
-    }
-
-    applicationVariants.all {
-        val variant = this
-        val isFdroid = variant.productFlavors.any { it.name == "fdroid" }
-        if (isFdroid) {
-            val versionCodes =
-                mapOf(
-                    "armeabi-v7a" to 2, "arm64-v8a" to 1, "x86" to 4, "x86_64" to 3, "universal" to 0
-                )
-
-            variant.outputs
-                .map { it as com.android.build.gradle.internal.api.ApkVariantOutputImpl }
-                .forEach { output ->
-                    val abi = output.getFilter("ABI") ?: "universal"
-                    output.outputFileName = "v2rayNG_${variant.versionName}-fdroid_${abi}.apk"
-                    if (versionCodes.containsKey(abi)) {
-                        output.versionCodeOverride =
-                            (100 * variant.versionCode + versionCodes[abi]!!).plus(5000000)
-                    } else {
-                        return@forEach
-                    }
-                }
-        } else {
-            val versionCodes =
-                mapOf("armeabi-v7a" to 4, "arm64-v8a" to 4, "x86" to 4, "x86_64" to 4, "universal" to 4)
-
-            variant.outputs
-                .map { it as com.android.build.gradle.internal.api.ApkVariantOutputImpl }
-                .forEach { output ->
-                    val abi = if (output.getFilter("ABI") != null)
-                        output.getFilter("ABI")
-                    else
-                        "universal"
-
-                    output.outputFileName = "v2rayNG_${variant.versionName}_${abi}.apk"
-                    if (versionCodes.containsKey(abi)) {
-                        output.versionCodeOverride =
-                            (1000000 * versionCodes[abi]!!).plus(variant.versionCode)
-                    } else {
-                        return@forEach
-                    }
-                }
-        }
     }
 
     buildFeatures {
@@ -175,6 +129,45 @@ android {
         }
     }
 
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val isFdroid = variant.productFlavors.any { it.first == "distribution" && it.second == "fdroid" }
+        val distribution = if (isFdroid) "F-Droid" else "Play Store"
+        checkNotNull(variant.buildConfigFields) { "BuildConfig must be enabled for ${variant.name}" }.put(
+            "DISTRIBUTION",
+            BuildConfigField("String", "\"$distribution\"", null)
+        )
+        val abiVersionCodes = mapOf(
+            "armeabi-v7a" to 2, "arm64-v8a" to 1, "x86" to 4, "x86_64" to 3, "universal" to 0
+        )
+
+        variant.outputs.forEach { output ->
+            val abi = output.filters.firstOrNull { it.filterType == FilterConfiguration.FilterType.ABI }
+                ?.identifier ?: "universal"
+            output.outputFileName.set(output.versionName.map { versionName ->
+                // PattNG: GitHub lists a release's files by name, and a version starts with a digit, which sorts
+                // before "fdroid": the F-Droid files come after the others. The app's update check finds its file
+                // by "fdroid" and the ABI anywhere in the name, see UpdateCheckerManager.getDownloadUrl.
+                if (isFdroid) "Mah2ray_fdroid_${versionName}_${abi}.apk" else "Mah2ray_${versionName}_${abi}.apk"
+            })
+
+            val abiVersionCode = abiVersionCodes[abi] ?: return@forEach
+            val baseVersionCode = output.versionCode.get()
+            // Preserve the published version-code ranges for in-place updates.
+            output.versionCode.set(
+                if (isFdroid) 5_000_000 + 100 * baseVersionCode + abiVersionCode
+                else 4_000_000 + baseVersionCode
+            )
+        }
+    }
 }
 
 dependencies {

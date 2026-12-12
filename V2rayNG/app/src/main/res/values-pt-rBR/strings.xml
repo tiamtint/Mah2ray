@@ -370,6 +370,9 @@
     <string name="title_del_invalid_config">Excluir configurações inválidas</string>
     <string name="title_export_all">Exportar configurações para a área de transferência</string>
     <string name="title_sub_setting">Assinaturas</string>
+    <string name="action_add_subscription">Adicionar assinatura</string>
+    <string name="action_share">Compartilhar</string>
+    <string name="action_update_subscriptions">Atualizar assinaturas</string>
     <string name="sub_setting_remarks">Observações</string>
     <string name="sub_setting_url">URL opcional</string>
     <string name="sub_setting_user_agent" translatable="false">User Agent</string>
@@ -575,6 +578,7 @@
     <string name="acc_stop">Parar serviço</string>
     <string name="acc_back">Voltar</string>
     <string name="acc_search">Pesquisar</string>
+    <string name="acc_invalid_field_value">Valor inválido</string>
     <string name="acc_add">Adicionar configuração</string>
     <string name="acc_more">Mais opções</string>
     <string name="acc_selected_server">Selecionado</string>
@@ -679,7 +683,7 @@
     <string name="aether_lab_ech_domain">Domínio do ECH</string>
     <string name="aether_invalid_ech_dns">O DNS do ECH deve ser udp://IP, tcp://IP ou o endereço https:// de um servidor DNS-over-HTTPS</string>
     <string name="aether_invalid_ech_domain">O domínio do ECH deve ser um nome de domínio, como cloudflare-ech.com</string>
-    <string name="aether_invalid_masque_sni">O SNI do MASQUE deve ser um nome de domínio, como www.cloudflare.com</string>
+    <string name="aether_invalid_masque_sni">O SNI do MASQUE deve ser um nome de domínio, como chatgpt.com</string>
     <string name="aether_lab_dns">DNS dentro do túnel</string>
     <string name="aether_hint_dns">Separados por vírgula; deixe em branco para usar 1.1.1.1 e 1.0.0.1</string>
     <string name="aether_invalid_dns">Informe endereços de resolvedores, como 1.1.1.1 ou 10.0.0.1:5353, separados por vírgulas</string>

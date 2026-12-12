@@ -373,6 +373,9 @@
     <string name="title_del_invalid_config">حذف کانفیگ های نامعتبر گروه فعلی (ابتدا آزمایش کنید)</string>
     <string name="title_export_all">صادر کردن کانفیگ‌ها به کلیپ‌بورد</string>
     <string name="title_sub_setting">اشتراک‌ها</string>
+    <string name="action_add_subscription">افزودن اشتراک</string>
+    <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_update_subscriptions">به‌روزرسانی اشتراک‌ها</string>
     <string name="sub_setting_remarks">ملاحظات</string>
     <string name="sub_setting_url">URL اختیاری</string>
     <string name="sub_setting_user_agent" translatable="false">User Agent</string>
@@ -578,6 +581,7 @@
     <string name="acc_stop">توقف سرویس</string>
     <string name="acc_back">بازگشت</string>
     <string name="acc_search">جستجو</string>
+    <string name="acc_invalid_field_value">مقدار نامعتبر</string>
     <string name="acc_add">افزودن کانفیگ</string>
     <string name="acc_more">گزینه‌های بیشتر</string>
     <string name="acc_selected_server">انتخاب شده</string>
@@ -681,7 +685,7 @@
     <string name="aether_lab_ech_domain">دامنه‌ی ECH</string>
     <string name="aether_invalid_ech_dns">DNS برای ECH باید udp://IP، tcp://IP یا نشانی https:// یک سرور DNS-over-HTTPS باشد</string>
     <string name="aether_invalid_ech_domain">دامنه‌ی ECH باید نام دامنه باشد، مانند cloudflare-ech.com</string>
-    <string name="aether_invalid_masque_sni">نام سرور MASQUE (SNI) باید نام دامنه باشد، مانند www.cloudflare.com</string>
+    <string name="aether_invalid_masque_sni">نام سرور MASQUE (SNI) باید نام دامنه باشد، مانند chatgpt.com</string>
     <string name="aether_lab_dns">DNS درون تونل</string>
     <string name="aether_hint_dns">با کاما جدا کنید؛ خالی بگذارید تا 1.1.1.1 و 1.0.0.1 استفاده شود</string>
     <string name="aether_invalid_dns">نشانی‌های DNS مانند 1.1.1.1 یا 10.0.0.1:5353 را با کاما جدا بنویسید</string>

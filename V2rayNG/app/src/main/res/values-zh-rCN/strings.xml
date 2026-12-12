@@ -373,6 +373,9 @@
     <string name="title_del_invalid_config">删除无效配置</string>
     <string name="title_export_all">将配置导出至剪贴板</string>
     <string name="title_sub_setting">订阅分组</string>
+    <string name="action_add_subscription">添加订阅</string>
+    <string name="action_share">分享</string>
+    <string name="action_update_subscriptions">更新订阅</string>
     <string name="sub_setting_remarks">备注</string>
     <string name="sub_setting_url">URL（可选）</string>
     <string name="sub_setting_user_agent" translatable="false">User Agent</string>
@@ -576,6 +579,7 @@
     <string name="acc_stop">停止服务</string>
     <string name="acc_back">返回</string>
     <string name="acc_search">搜索</string>
+    <string name="acc_invalid_field_value">值无效</string>
     <string name="acc_add">添加配置</string>
     <string name="acc_more">更多选项</string>
     <string name="acc_selected_server">Selected</string>
@@ -679,7 +683,7 @@
     <string name="aether_lab_ech_domain">ECH 域名</string>
     <string name="aether_invalid_ech_dns">ECH DNS 必须是 udp://IP、tcp://IP 或 DNS-over-HTTPS 服务器的 https:// 地址</string>
     <string name="aether_invalid_ech_domain">ECH 域名必须是域名，例如 cloudflare-ech.com</string>
-    <string name="aether_invalid_masque_sni">MASQUE 服务器名 (SNI) 必须是域名，例如 www.cloudflare.com</string>
+    <string name="aether_invalid_masque_sni">MASQUE 服务器名 (SNI) 必须是域名，例如 chatgpt.com</string>
     <string name="aether_lab_dns">隧道内 DNS</string>
     <string name="aether_hint_dns">以逗号分隔；留空则使用 1.1.1.1 和 1.0.0.1</string>
     <string name="aether_invalid_dns">请填写解析器地址，例如 1.1.1.1 或 10.0.0.1:5353，以逗号分隔</string>
