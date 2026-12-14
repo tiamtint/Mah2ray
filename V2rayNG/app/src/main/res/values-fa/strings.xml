@@ -209,6 +209,7 @@
     <string name="title_core_settings">تنظیمات هسته</string>
     <string name="title_vpn_settings">تنظیمات VPN</string>
     <string name="title_pref_per_app_proxy">پروکسی به تفکیک برنامه</string>
+    <string name="action_info">اطلاعات</string>
     <string name="summary_pref_per_app_proxy">حالت عادی: برنامه‌های انتخاب‌شده از پروکسی استفاده می‌کنند و برنامه‌های انتخاب‌نشده مستقیماً متصل می‌شوند؛\nحالت دور زدن: برنامه‌های انتخاب‌شده مستقیماً متصل می‌شوند و برنامه‌های انتخاب‌نشده از پروکسی استفاده می‌کنند.\nگزینهٔ انتخاب خودکار برنامه‌هایی که باید از پروکسی استفاده کنند در منو قرار دارد.</string>
     <string name="title_pref_is_booted">اتصال پس از راه‌اندازی دستگاه</string>
     <string name="summary_pref_is_booted">پس از راه‌اندازی دستگاه، به‌طور خودکار به سرور انتخاب‌شده متصل شود. ممکن است Android اجرای پس‌زمینه را محدود کند.</string>
@@ -438,6 +439,7 @@
     <string name="routing_settings_import_rulesets_from_qrcode">وارد کردن مجموعه قوانین از کد QR</string>
     <string name="routing_settings_export_rulesets_to_clipboard">صادر کردن مجموعه قوانین به کلیپ بورد</string>
     <string name="routing_settings_locked">قفل است، این قانون را هنگام وارد کردن از پیش تنظیم‌ ها حفظ کنید</string>
+    <string name="routing_settings_enable_rule">فعال کردن قانون</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
     <string name="routing_settings_process">process (نام بسته — فقط هنگام استفاده از Xray TUN، فعال بودن routeOnly و Android 10+ پشتیبانی می‌شود)</string>
@@ -613,6 +615,7 @@
     <string name="aether_lab_protocol">پروتکل</string>
     <string name="aether_lab_transport">حامل</string>
     <string name="aether_lab_masque_sni">نام سرور MASQUE (SNI)</string>
+    <string name="aether_hint_masque_sni">یک نام، فهرستی جداشده با کاما، یا auto برای نام‌های خود Cloudflare؛ اسکن نامی را که پاسخ داد اول می‌گذارد</string>
     <string name="aether_lab_scan_mode">حالت اسکن</string>
     <string name="aether_lab_obfuscation">مبهم‌سازی</string>
     <string name="aether_lab_ip_version">نسخه IP</string>
@@ -638,6 +641,7 @@
     <string name="aether_lab_wiw_inner">مسیر درونی</string>
     <string name="aether_hint_endpoint">خالی بگذارید تا اسکن شود</string>
     <string name="aether_hint_gool_peer">خالی بگذارید تا نشانی‌ای که WARP می‌دهد استفاده شود</string>
+    <string name="aether_hint_nat64">نحوه رسیدن WireGuard به نشانی‌اش. پیش‌فرض: از طریق یک NAT64 عمومی در NL، GB، FI یا US که کشور خروجی تونل اجازه دهد، و کشور آن کشور خروجی می‌شود. off مستقیم وصل می‌شود؛ یا کشورها (NL,GB) یا پیشوندهای IPv6 /96 را بنویسید</string>
     <string name="aether_action_scan">اسکن برای یافتن سرور</string>
     <string name="aether_action_scanning">در حال اسکن…</string>
     <string name="aether_scan_success">سرور پیدا شد</string>
@@ -656,11 +660,16 @@
     <string name="aether_listen_port_shared">فرمان Aether به هسته می‌گوید با دو شنونده روی %1$d گوش دهد (شنونده‌ای که فرمان نامی از آن نمی‌برد باز هم گوش می‌دهد: آنکه برنامه به آن وصل می‌شود روی پورت شنود Aether، و بقیه روی پورت پیش‌فرض هسته: 1819، 1820 یا 1821)؛ به هر شنونده پورت جداگانه‌ای بدهید</string>
     <string name="aether_lab_psiphon">سایفون</string>
     <string name="aether_lab_psiphon_mode">نحوه اتصال سایفون</string>
+    <string name="aether_lab_psiphon_tactics">تاکتیک‌های سایفون</string>
+    <string name="aether_hint_psiphon_tactics">تنظیماتی که سایفون پیش از اتصال برای شبکه شما می‌گیرد. حالت خودکار آن‌ها را خاموش می‌گذارد، چون سایفون اینجا همیشه پشت پروکسی اجرا می‌شود</string>
     <string name="aether_lab_psiphon_cdn_ips">آی‌پی‌های CDN</string>
     <string name="aether_lab_psiphon_cdn_sni">نام سرورهای CDN (SNI)</string>
     <string name="aether_hint_psiphon_list">با کاما جدا کنید؛ خالی بگذارید تا فهرست داخلی استفاده شود</string>
     <string name="aether_lab_psiphon_region">کشور خروجی</string>
     <string name="aether_psiphon_region_any">هر کشوری</string>
+    <string name="aether_lab_handshake_via">دست‌دهی از طریق سایفون</string>
+    <string name="aether_handshake_via_off">خاموش</string>
+    <string name="aether_hint_handshake_via">سایفون در این کشور دست‌دهی HTTP/3 را انجام می‌دهد؛ سپس اتصال با سرعت کامل به خط شما منتقل می‌شود و خروجی WARP در همان کشور می‌ماند. سایفون آنجا باید به همان گره Cloudflare برسد که خط شما می‌رسد (از ایران، DE می‌رسد). اتصال بیشتر طول می‌کشد</string>
     <string name="aether_lab_psiphon_bundled_list">شروع از فهرست سرورهای همراه برنامه</string>
     <string name="aether_hint_psiphon_bundled_list">روشن: سایفون بی‌درنگ سرورهای psiphon_servers.dat را امتحان می‌کند و فهرست تازه را فقط وقتی می‌گیرد که آن‌ها کار نکنند. خاموش: پیش از نخستین اتصال فهرست تازه را می‌گیرد، پس فهرست باید در دسترس باشد، مثلاً از پشت WARP</string>
     <string name="aether_action_clear_psiphon">پاک کردن داده‌های سایفون</string>
@@ -685,13 +694,14 @@
     <string name="aether_lab_ech_domain">دامنه‌ی ECH</string>
     <string name="aether_invalid_ech_dns">DNS برای ECH باید udp://IP، tcp://IP یا نشانی https:// یک سرور DNS-over-HTTPS باشد</string>
     <string name="aether_invalid_ech_domain">دامنه‌ی ECH باید نام دامنه باشد، مانند cloudflare-ech.com</string>
-    <string name="aether_invalid_masque_sni">نام سرور MASQUE (SNI) باید نام دامنه باشد، مانند chatgpt.com</string>
+    <string name="aether_invalid_masque_sni">نام سرور MASQUE (SNI) باید نام دامنه باشد، مانند www.chess.com، یا فهرستی از آن‌ها جداشده با کاما، یا auto</string>
     <string name="aether_lab_dns">DNS درون تونل</string>
     <string name="aether_hint_dns">با کاما جدا کنید؛ خالی بگذارید تا 1.1.1.1 و 1.0.0.1 استفاده شود</string>
     <string name="aether_invalid_dns">نشانی‌های DNS مانند 1.1.1.1 یا 10.0.0.1:5353 را با کاما جدا بنویسید</string>
     <string name="aether_lab_exit_loc">کشور خروجی تونل</string>
     <string name="aether_hint_exit_loc">DE,SE فقط همان‌ها را مجاز می‌کند؛ !IR,RU آن‌ها را رد می‌کند؛ خالی یعنی هر کشوری</string>
     <string name="aether_invalid_exit_loc">کدهای دوحرفی کشور را با کاما جدا بنویسید، با ! در ابتدا برای رد کردن</string>
+    <string name="aether_invalid_nat64">NAT64 فقط off، کشورهای NL، GB، FI و US، یا پیشوندهای IPv6 /96 جداشده با کاما را می‌پذیرد</string>
     <string name="aether_lab_tor_relays">منبع پل‌ها</string>
     <string name="aether_lab_other_settings">تنظیمات دیگر</string>
     <string name="aether_lab_command">فرمان Aether</string>
@@ -737,6 +747,8 @@
     <string name="aether_keys_lab_enroll_address">نشانی API</string>
     <string name="aether_keys_hint_ech">نام سرور را در درخواست‌های WARP API پنهان می‌کند؛ بدون کلید ECH قابل استفاده، هیچ کلید WARP درخواست نمی‌شود</string>
     <string name="aether_lab_fingerprint">اثرانگشت</string>
+    <string name="aether_lab_opener">بازکنندهٔ اتصال</string>
+    <string name="aether_hint_opener">پیش از هر دست‌دهی HTTP/3 فرستاده می‌شود تا شبکه‌ای که جریان‌های UDP ناشناخته را قطع می‌کند، آن را مانند یک تماس عبور دهد</string>
     <string name="aether_keys_invalid_enroll_address">نشانی API باید یک نشانی IP یا نام دامنه باشد، با پورت یا بدون آن، مثل 188.114.97.6:443 یا [2606:4700::1]:8443</string>
     <string name="aether_keys_lab_api_sni">نام سرور API (SNI)</string>
     <string name="aether_keys_lab_api_host">میزبان API</string>
@@ -795,6 +807,17 @@
         <item>خودکار</item>
         <item>فقط از طریق CDN</item>
         <item>فقط مستقیم</item>
+    </string-array>
+    <string-array name="aether_opener_entries">
+        <item>خودکار</item>
+        <item>STUN</item>
+        <item>QUIC v2</item>
+        <item>خاموش</item>
+    </string-array>
+    <string-array name="aether_psiphon_tactics_entries">
+        <item>خودکار</item>
+        <item>خاموش</item>
+        <item>روشن</item>
     </string-array>
     <string-array name="aether_tor_entries">
         <item>خاموش</item>

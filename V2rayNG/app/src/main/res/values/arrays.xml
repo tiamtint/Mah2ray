@@ -148,36 +148,7 @@
         <item>xtls-rprx-vision-udp443</item>
     </string-array>
 
-    <string-array name="language_select" translatable="false">
-        <item>auto</item>
-        <item>English</item>
-        <item>中文简体</item>
-        <item>中文繁體</item>
-        <item>Tiếng Việt</item>
-        <item>Русский</item>
-        <item>فارسی</item>
-        <item>عربي</item>
-        <item>Azərbaycanca</item>
-        <item>বাংলা</item>
-        <item>لۊری بختیاری</item>
-        <item>Português (Brasil)</item>
-    </string-array>
 
-
-    <string-array name="language_select_value" translatable="false">
-        <item>auto</item>
-        <item>en</item>
-        <item>zh-rCN</item>
-        <item>zh-rTW</item>
-        <item>vi</item>
-        <item>ru</item>
-        <item>fa</item>
-        <item>ar</item>
-        <item>az</item>
-        <item>bn</item>
-        <item>bqi-rIR</item>
-        <item>pt-rBR</item>
-    </string-array>
 
     <string-array name="mux_xudp_quic_value" translatable="false">
         <item>reject</item>
@@ -274,6 +245,13 @@
         <item>consumer-masque.cloudflareclient.com</item>
         <item>consumer-masque-proxy.cloudflareclient.com</item>
     </string-array>
+    <string-array name="aether_nat64_options" translatable="false">
+        <item>off</item>
+        <item>NL</item>
+        <item>GB</item>
+        <item>FI</item>
+        <item>US</item>
+    </string-array>
     <!-- The two names of the WARP API, as the core goes by them: the WARP keys page offers them for its API address,
          server name and host, which stay blank, the core's own, unless one is picked or written. -->
     <string-array name="aether_api_name_options" translatable="false">
@@ -294,6 +272,12 @@
     <string-array name="aether_transport_values" translatable="false">
         <item>h3</item>
         <item>h2</item>
+    </string-array>
+    <string-array name="aether_opener_values" translatable="false">
+        <item>auto</item>
+        <item>stun</item>
+        <item>quic-v2</item>
+        <item>off</item>
     </string-array>
     <string-array name="aether_scan_values" translatable="false">
         <item>turbo</item>
@@ -342,6 +326,11 @@
         <item>auto</item>
         <item>cdn</item>
         <item>direct</item>
+    </string-array>
+    <string-array name="aether_psiphon_tactics_values" translatable="false">
+        <item>auto</item>
+        <item>off</item>
+        <item>on</item>
     </string-array>
     <string-array name="aether_tor_values" translatable="false">
         <item>off</item>
@@ -400,10 +389,16 @@
     <!-- The dialModes the dialMode fields offer, by name, and at the same index the dialMode a pick puts in the field,
          as Xray reads it: as it is written. -->
     <string-array name="dial_mode_preset_names" translatable="false">
-        <item>oob</item>
+        <item>oob.0</item>
+        <item>oob.0,0</item>
+        <item>ttl.10</item>
+        <item>Decoy222.auto.chatgpt.com</item>
     </string-array>
     <string-array name="dial_mode_preset_values" translatable="false">
         <item>oob.0</item>
+        <item>oob.0,0</item>
+        <item>ttl.10</item>
+        <item>Decoy222.auto.chatgpt.com</item>
     </string-array>
 
 </resources>
