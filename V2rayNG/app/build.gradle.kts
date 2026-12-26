@@ -31,8 +31,8 @@ android {
         applicationId = "com.Mah2ray.app"
         minSdk = 29
         targetSdk = 37
-        versionCode = 768
-        versionName = providers.gradleProperty("pattngVersion").orNull?.takeIf { it.isNotBlank() } ?: "2.4.8-M85"
+        versionCode = 769
+        versionName = providers.gradleProperty("pattngVersion").orNull?.takeIf { it.isNotBlank() } ?: "2.4.9-M86"
 
         val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
         splits {
